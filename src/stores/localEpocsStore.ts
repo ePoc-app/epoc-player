@@ -177,7 +177,7 @@ export const useLocalEpocsStore = defineStore('localEpocs', () => {
     const deleteEpoc = async (epoc: EpocLibrary) => {
         localEpocs.value = localEpocs.value.filter((e) => e.id !== epoc.id);
         router.push('/library');
-        trackEvent(epoc.id, 'Deleted');
+        trackEvent(epoc.id, `${epoc.id} / Deleted`);
         await deleteFolder(`local-epocs/${epoc.id}`);
         await fetchLocalEpocs();
     };

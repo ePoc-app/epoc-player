@@ -214,7 +214,7 @@ export const useLibraryStore = defineStore('library', () => {
     }
 
     async function deleteEpoc(epoc: EpocMetadata, libraryId: string) {
-        trackEvent(epoc.id, 'Deleted');
+        trackEvent(epoc.id, `${epoc.id} (${libraryId}) / Deleted`);
         await deleteFolder(`epocs/${epoc.id}`);
         updateEpocCollectionState(epoc.id, {}, libraryId);
         router.push('/library');
