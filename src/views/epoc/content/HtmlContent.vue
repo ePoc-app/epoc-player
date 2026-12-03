@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import renderMathInElement from 'katex/contrib/auto-render';
+import 'katex/dist/katex.min.css';
 import mermaid from 'mermaid';
 import GLightbox from 'glightbox';
 import { computed, useTemplateRef, watch } from 'vue';
